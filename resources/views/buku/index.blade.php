@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -54,11 +55,16 @@
         <p>{{ session('status') }}</p>
     @endif
 
+    @foreach ($errors->all() as $pesan)
+        <p>{{ $pesan }}</p>
+    @endforeach
+
     <table border="1">
         <tr>
             <th>Kode</th>
             <th>Judul</th>
             <th>Kategori</th>
+
             @can('kelola-buku')
                 <th>Aksi</th>
             @endcan
@@ -72,9 +78,9 @@
 
                 @can('kelola-buku')
                     <td>
-                        <a href="{{ route('buku.edit', $buku) }}">Ubah</a>
+                        <a href="{{ route('buku.edit',$buku) }}">Ubah</a>
 
-                        <form method="POST" action="{{ route('buku.destroy', $buku) }}">
+                        <form method="POST" action="{{ route('buku.destroy',$buku) }}">
                             @csrf
                             @method('DELETE')
 
